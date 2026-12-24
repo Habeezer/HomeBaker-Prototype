@@ -1,0 +1,288 @@
+@layer ionic, theme, base, components, utilities;
+
+@import "tailwindcss";
+@import "@ionic/react/css/core.css" layer(ionic);
+@import "@ionic/react/css/normalize.css" layer(ionic);
+@import "@ionic/react/css/structure.css" layer(ionic);
+@import "@ionic/react/css/typography.css" layer(ionic);
+
+/* ---------------------------------------------------------------------------
+ * HomeBaker design tokens (Tailwind CSS v4)
+ * Light palette = "Warm Vanilla Cream"; dark palette = "Warm Espresso Bakery"
+ * ------------------------------------------------------------------------- */
+@theme {
+  /* Brand colours (light mode values; dark mode overrides them at runtime) */
+  --color-brand: #d95d39; /* Terracotta Rose */
+  --color-brand-strong: #c24e2d;
+  --color-brand-soft: #fbeae4;
+  --color-cocoa: #3b231a; /* Roasted Cocoa (headings + body text) */
+  --color-espresso: #3b231a; /* Fixed dark panel background */
+  --color-espresso-2: #2c1a13;
+  --color-canvas: #fdfbf7; /* Warm Vanilla Cream */
+  --color-surface: #ffffff; /* Pure Milk White */
+  --color-line: #efe8de; /* Card border */
+  --color-sage: #2e7d5b; /* Pistachio Sage */
+  --color-sage-soft: #e6f1eb;
+  --color-honey: #e08e26; /* Saffron Honey */
+  --color-honey-soft: #fcf0df;
+  --color-berry: #c83e3b; /* Berry Red */
+  --color-berry-soft: #fae8e7;
+  --color-taupe: #6e5d55; /* Muted text */
+  --color-cream: #f6f0e7;
+
+  /* Typography */
+  --font-heading: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  /* Warm soft shadows */
+  --shadow-warm: 0 1px 2px rgba(59, 35, 26, 0.04), 0 10px 30px -14px rgba(59, 35, 26, 0.18);
+  --shadow-warm-lg: 0 2px 4px rgba(59, 35, 26, 0.05), 0 24px 48px -20px rgba(59, 35, 26, 0.26);
+  --shadow-warm-sm: 0 1px 2px rgba(59, 35, 26, 0.06);
+}
+
+/* ---------------------------------------------------------------------------
+ * CSS variables: brand tokens + Ionic colour mapping
+ * ------------------------------------------------------------------------- */
+:root {
+  --brand-primary: var(--color-brand);
+  --brand-primary-dark: var(--color-cocoa);
+  --brand-canvas: var(--color-canvas);
+  --brand-surface: var(--color-surface);
+  --brand-border: var(--color-line);
+  --brand-accent: var(--color-sage);
+  --brand-warning: var(--color-honey);
+  --brand-destructive: var(--color-berry);
+  --brand-muted: var(--color-taupe);
+
+  --ion-color-primary: #d95d39;
+  --ion-color-primary-rgb: 217, 93, 57;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #bf5232;
+  --ion-color-primary-tint: #dd6d4d;
+
+  --ion-color-secondary: #2e7d5b;
+  --ion-color-secondary-rgb: 46, 125, 91;
+  --ion-color-secondary-contrast: #ffffff;
+  --ion-color-secondary-contrast-rgb: 255, 255, 255;
+  --ion-color-secondary-shade: #286e50;
+  --ion-color-secondary-tint: #438a6b;
+
+  --ion-color-warning: #e08e26;
+  --ion-color-warning-rgb: 224, 142, 38;
+  --ion-color-warning-contrast: #3b231a;
+  --ion-color-warning-contrast-rgb: 59, 35, 26;
+  --ion-color-warning-shade: #c57d21;
+  --ion-color-warning-tint: #e3993c;
+
+  --ion-color-danger: #c83e3b;
+  --ion-color-danger-rgb: 200, 62, 59;
+  --ion-color-danger-contrast: #ffffff;
+  --ion-color-danger-contrast-rgb: 255, 255, 255;
+  --ion-color-danger-shade: #b03734;
+  --ion-color-danger-tint: #ce514e;
+
+  --ion-background-color: var(--color-canvas);
+  --ion-background-color-rgb: 253, 251, 247;
+  --ion-text-color: var(--color-cocoa);
+  --ion-text-color-rgb: 59, 35, 26;
+  --ion-font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --ion-toolbar-background: var(--color-surface);
+  --ion-item-background: var(--color-surface);
+  --ion-card-background: var(--color-surface);
+  --ion-tab-bar-background: var(--color-surface);
+  --ion-tab-bar-border-color: var(--color-line);
+  --ion-tab-bar-color: var(--color-taupe);
+  --ion-tab-bar-color-selected: var(--color-brand);
+}
+
+/* ---------------------------------------------------------------------------
+ * Dark mode: Warm Espresso Bakery
+ * ------------------------------------------------------------------------- */
+html.dark {
+  color-scheme: dark;
+
+  /* Tailwind colour tokens (utilities read these at runtime) */
+  --color-canvas: #18110e;
+  --color-surface: #241a15;
+  --color-line: #382922;
+  --color-cocoa: #f8f3ed;
+  --color-taupe: #b8a89e;
+  --color-brand: #e86f4b;
+  --color-brand-strong: #f0805c;
+  --color-brand-soft: #3a211a;
+  --color-sage: #3fa378;
+  --color-sage-soft: #1b2f26;
+  --color-honey: #f2a33c;
+  --color-honey-soft: #362816;
+  --color-berry: #e4605c;
+  --color-berry-soft: #3a1f1d;
+  --color-cream: #2d211b;
+
+  --brand-primary: var(--color-brand);
+  --brand-primary-dark: var(--color-cocoa);
+  --brand-canvas: var(--color-canvas);
+  --brand-surface: var(--color-surface);
+  --brand-border: var(--color-line);
+  --brand-accent: var(--color-sage);
+  --brand-warning: var(--color-honey);
+  --brand-destructive: var(--color-berry);
+  --brand-muted: var(--color-taupe);
+
+  --ion-color-primary: #e86f4b;
+  --ion-color-primary-rgb: 232, 111, 75;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #cc6242;
+  --ion-color-primary-tint: #ea7d5d;
+
+  --ion-color-secondary: #3fa378;
+  --ion-color-secondary-rgb: 63, 163, 120;
+  --ion-color-secondary-shade: #378f69;
+  --ion-color-secondary-tint: #52ac86;
+
+  --ion-color-warning: #f2a33c;
+  --ion-color-warning-rgb: 242, 163, 60;
+  --ion-color-warning-contrast: #18110e;
+  --ion-color-warning-contrast-rgb: 24, 17, 14;
+  --ion-color-warning-shade: #d58f35;
+  --ion-color-warning-tint: #f3ac50;
+
+  --ion-color-danger: #e4605c;
+  --ion-color-danger-rgb: 228, 96, 92;
+  --ion-color-danger-shade: #c95451;
+  --ion-color-danger-tint: #e7706c;
+
+  --ion-background-color: #18110e;
+  --ion-background-color-rgb: 24, 17, 14;
+  --ion-text-color: #f8f3ed;
+  --ion-text-color-rgb: 248, 243, 237;
+  --ion-toolbar-background: #241a15;
+  --ion-item-background: #241a15;
+  --ion-card-background: #241a15;
+  --ion-tab-bar-background: #241a15;
+  --ion-tab-bar-border-color: #382922;
+  --ion-tab-bar-color: #b8a89e;
+  --ion-tab-bar-color-selected: #e86f4b;
+}
+
+/* ---------------------------------------------------------------------------
+ * Base
+ * ------------------------------------------------------------------------- */
+@layer base {
+  html,
+  body {
+    min-height: 100%;
+    background-color: var(--brand-canvas);
+    color: var(--brand-primary-dark);
+    font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+    letter-spacing: -0.015em;
+  }
+
+  body {
+    font-feature-settings: "cv11", "ss01";
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * Component primitives
+ * ------------------------------------------------------------------------- */
+@layer components {
+  .card-warm {
+    @apply rounded-2xl border border-line bg-surface shadow-warm;
+  }
+
+  .card-warm-lg {
+    @apply rounded-2xl border border-line bg-surface shadow-warm-lg;
+  }
+
+  .pill {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold leading-none;
+  }
+
+  .btn-primary {
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-brand px-5 py-3 font-heading text-sm font-bold text-white shadow-warm transition hover:bg-brand-strong active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-ghost {
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-full border border-line bg-surface px-4 py-2.5 font-heading text-sm font-semibold text-cocoa transition hover:bg-canvas active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-dark {
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-espresso px-5 py-3 font-heading text-sm font-bold text-white shadow-warm transition hover:bg-espresso-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .section-title {
+    @apply font-heading text-lg font-extrabold text-cocoa sm:text-xl;
+  }
+
+  .muted {
+    @apply text-taupe;
+  }
+
+  .field {
+    @apply w-full rounded-xl border border-line bg-canvas px-3.5 py-2.5 text-sm text-cocoa outline-none transition placeholder:text-taupe/70 focus:border-brand focus:ring-2 focus:ring-brand/20 disabled:opacity-60;
+  }
+
+  .field-label {
+    @apply mb-1.5 block text-xs font-semibold text-cocoa;
+  }
+
+  .chip-input {
+    @apply flex flex-wrap items-center gap-2 rounded-xl border border-line bg-canvas p-2 focus-within:border-brand focus-within:ring-2 focus-within:ring-brand/20;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * Ionic overrides (unlayered so they win over Ionic defaults)
+ * ------------------------------------------------------------------------- */
+ion-content {
+  --background: var(--brand-canvas);
+}
+
+ion-header,
+ion-footer {
+  background: transparent;
+}
+
+ion-toolbar {
+  --background: var(--brand-surface);
+  --border-color: var(--brand-border);
+  --min-height: 64px;
+}
+
+descope-wc {
+  display: block;
+  width: 100%;
+}
+
+/* Desktop top navigation is hidden on mobile; mobile tab bar is hidden on desktop */
+ion-header.hb-desktop-header {
+  display: none;
+}
+
+ion-footer.hb-mobile-nav {
+  background: var(--brand-surface);
+  color: var(--brand-primary-dark);
+}
+
+@media (min-width: 768px) {
+  ion-header.hb-desktop-header {
+    display: block;
+  }
+
+  ion-footer.hb-mobile-nav {
+    display: none;
+  }
+}
